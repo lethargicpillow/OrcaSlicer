@@ -6,10 +6,19 @@ Linux x86_64, Bambu Lab X1E, LAN Only and Developer Mode, proprietary Linux
 BambuNetwork 02.08.04.60. Windows WSL2 and macOS Lima install paths exist but
 have NOT been validated as turnkey installers.
 
-## AppImage release workflow
+## Native AppImage (default)
 
-Run Actions > **Bambu Bridge Linux AppImage** on
-`feature/bambulab-network`. With an empty `release_tag`, the output is an
+Build all on main uses native BambuNetwork, without compiling or packaging
+ the experimental bridge. Install the proprietary network plugin through
+ OrcaSlicer's normal UI. Launch the AppImage without environment variables
+ or --datadir; import printer presets into the normal profile directory.
+ The LAN Only and X1E FTPS changes remain part of the fork.
+ Existing development and temporary data directories are not migrated automatically.
+
+## Experimental Bridge AppImage workflow
+
+Run Actions > **Bambu Bridge Linux AppImage** on `main` for an explicitly
+bridge-enabled candidate. With an empty `release_tag`, the output is an
 Actions AppImage artifact. With a semver tag, CI creates/updates a **draft**
 GitHub Release, not a published release. Test the draft's AppImage on a real
 X1E before publishing.
@@ -28,7 +37,7 @@ Bambu bridge installation; do not describe it as turnkey.
 
 ## Updating the application
 
-Bridge-enabled builds check this fork's GitHub Releases API, not the upstream
+Fork Linux CI builds (including native builds) check this fork's GitHub Releases API, not the upstream
 official update server. The built-in update dialog links to a release; it does
 not silently install a new AppImage. Use SemVer release tags and update
 `SoftFever_VERSION` in `version.inc` for each published version so existing
@@ -63,7 +72,7 @@ ZINK_DISABLE_OVERRIDE=1 ./OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.6.0-dev.AppIma
   --datadir "$HOME/OrcaSlicer-bambulab-test/.orca-bridge-test"
 ```
 
-The AppImage includes the open-source bridge and ABI Host executables but
+The experimental Bridge AppImage includes the open-source bridge and ABI Host executables but
 **not** proprietary `libbambu_networking.so` or `libBambuSource.so`.
 Those must be present under `<datadir>/plugins/`. Do not silently move or
 overwrite the development data directory.
